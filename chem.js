@@ -155,21 +155,33 @@
     });
   }
 
-  /* สร้างหน้า: สารบัญ + เรื่องทีละหัวข้อ */
+  /* สร้างหน้า: สารบัญ + แสดงทีละเรื่อง (แต่ละเรื่องมีลิงก์ของตัวเอง เช่น solution.html#u4) */
   function render(topics) {
     const toc = document.getElementById('toc'), main = document.getElementById('topics');
-    toc.innerHTML = topics.map((t, i) => `<a href="#${t.id}">${i + 1}. ${t.title}</a>`).join('');
-    main.innerHTML = topics.map((t, i) => `<section class="topic" id="${t.id}"><div class="topic-head"><span class="num">${i + 1}</span><h2>${t.title}</h2></div>
+    const tocCard = toc.closest('section'), n = topics.length, baseTitle = document.title;
+    toc.innerHTML = topics.map((t, i) => `<a href="#${t.id}"><span class="n">${i + 1}</span><span>${t.title}</span></a>`).join('');
+    const pageLink = (t, i, cls, label) => t ? `<a class="${cls}" href="#${t.id}"><small>${label}</small><span>${i + 1}. ${t.title}</span></a>` : '<span></span>';
+    main.innerHTML = topics.map((t, i) => `<section class="topic" id="${t.id}" hidden><div class="topic-head"><span class="num">${i + 1}</span><div><div class="of">เรื่องที่ ${i + 1} จาก ${n}</div><h2>${t.title}</h2></div></div>
       ${t.video ? `<div class="card lesson video"><h3><span class="ic" aria-hidden="true">🎬</span>คลิปสอนเรื่องนี้</h3><video controls playsinline preload="metadata" src="${t.video}#t=1"></video></div>` : ''}
-      ${t.body}<p class="totop"><a href="#top">↑ กลับไปสารบัญ</a></p></section>`).join('');
+      ${t.body}
+      <nav class="pager" aria-label="เปลี่ยนเรื่อง">${pageLink(topics[i - 1], i - 1, 'prev', '← เรื่องก่อนหน้า')}<a class="totoc" href="#top">สารบัญ</a>${pageLink(topics[i + 1], i + 1, 'next', 'เรื่องถัดไป →')}</nav></section>`).join('');
     bind(main);
-    // มาจากเมนูย่อยของหน้าอื่น (เช่น mole-lesson.html#u5): เลื่อนไปที่หัวข้อหลังสร้างหน้าเสร็จ
-    const el = location.hash && document.getElementById(location.hash.slice(1));
-    if (el) {
-      const go = () => el.scrollIntoView({ behavior: 'instant' });
-      go(); if (document.readyState !== 'complete') window.addEventListener('load', go, { once: true });
-      if (document.fonts) document.fonts.ready.then(go);
+
+    // แสดงเฉพาะเรื่องที่เลือก ถ้าไม่ได้เลือกเรื่องใด แสดงสารบัญ
+    function show() {
+      const id = location.hash.slice(1), i = topics.findIndex(t => t.id === id);
+      main.querySelectorAll('section.topic').forEach((sec, k) => {
+        const on = k === i; sec.hidden = !on;
+        if (!on) sec.querySelectorAll('video').forEach(v => v.pause());
+      });
+      tocCard.hidden = i >= 0;
+      document.title = i >= 0 ? `${i + 1}. ${topics[i].title} | ${baseTitle}` : baseTitle;
+      if (i >= 0) document.getElementById(id).scrollIntoView({ behavior: 'instant' });
+      else if (id !== 'top') window.scrollTo({ top: 0, behavior: 'instant' });
+      document.dispatchEvent(new CustomEvent('topicchange', { detail: { id: i >= 0 ? id : '' } }));
     }
+    window.addEventListener('hashchange', show);
+    show();
   }
 
   window.Chem = { NA, AMU, F, fmt, ut, fracHTML, chainHTML, ex, exR, practice, multi, mcq, card, render };
