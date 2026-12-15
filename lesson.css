@@ -1,28 +1,31 @@
 /* ส่วนเสริมสำหรับหน้าบทเรียน ใช้คู่กับ style.css */
 .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .toc a {
-  text-decoration: none; background: var(--brand-light); color: #134e4a;
-  padding: 6px 12px; border-radius: 999px; font-size: 0.95rem;
+  text-decoration: none; background: var(--navy-light); color: var(--navy);
+  border: 1px solid var(--navy-line); padding: 6px 14px; border-radius: 999px; font-size: 0.95rem;
 }
-.toc a:hover { background: #99f6e4; }
+.toc a:hover { background: var(--navy); border-color: var(--navy); color: #fff; }
 
-.topic { margin: 28px 0 8px; scroll-margin-top: 12px; }
+.topic { margin: 28px 0 8px; scroll-margin-top: 70px; }
 .topic-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
-.topic-head h2 { margin: 0; font-size: 1.35rem; }
+.topic-head h2 { margin: 0; font-size: 1.35rem; color: var(--navy-dark); }
 .topic-head .num {
-  flex: none; width: 38px; height: 38px; border-radius: 50%; background: var(--brand); color: #fff;
-  display: grid; place-items: center; font-weight: 700;
+  flex: none; width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, var(--navy), var(--navy-mid)); color: #fff;
+  display: grid; place-items: center; font-weight: 600; font-family: "Prompt", sans-serif; box-shadow: var(--shadow);
 }
 .totop { text-align: right; font-size: 0.9rem; margin: 6px 0 0; }
 
 .card.lesson { margin-bottom: 14px; }
 .card.lesson h3 { display: flex; gap: 10px; align-items: center; font-size: 1.15rem; }
-.card.lesson h3 .ic { font-size: 1.4rem; }
+.card.lesson h3 .ic {
+  font-size: 1.25rem; width: 40px; height: 40px; flex: none; border-radius: 12px;
+  display: grid; place-items: center; background: var(--navy-light);
+}
 .card.lesson p { margin: 8px 0; }
 .note { color: var(--muted); font-size: 0.92rem; }
 
 .formula {
-  background: #f1f5f9; border: 1px solid var(--border); border-radius: 10px;
+  background: #f6f9fd; border: 1px solid var(--navy-line); border-left: 4px solid var(--navy); border-radius: 10px;
   padding: 10px 12px; margin: 8px 0; overflow-x: auto; font-size: 0.98rem;
 }
 .scroll { overflow-x: auto; }
@@ -41,7 +44,7 @@ table.ef input { width: 110px; padding: 6px 8px; font-size: 1rem; text-align: ce
 .op { color: var(--muted); }
 .u { white-space: nowrap; }
 .x { text-decoration: line-through; text-decoration-color: var(--error); text-decoration-thickness: 2px; opacity: 0.65; }
-.ans { font-weight: 700; color: var(--brand); }
+.ans { font-weight: 700; color: var(--navy-mid); }
 
 /* ตัวอย่างและแบบฝึก */
 .ex { border-top: 1px dashed #cbd5e1; padding-top: 12px; margin-top: 12px; }
@@ -51,12 +54,12 @@ table.ef input { width: 110px; padding: 6px 8px; font-size: 1rem; text-align: ce
 .tryrow input { flex: 1 1 170px; max-width: 240px; padding: 8px 10px; font-size: 1rem; font-family: inherit; border: 1px solid #cbd5e1; border-radius: 10px; }
 .tryrow .unit { color: var(--muted); }
 .btn.small { padding: 8px 14px; font-size: 0.95rem; }
-input.ok { border-color: #15803d !important; background: #f0fdf4; }
+input.ok { border-color: var(--ok) !important; background: #f0fdf4; }
 input.bad { border-color: var(--error) !important; background: #fef2f2; }
 .fb { margin-top: 6px; font-weight: 600; min-height: 1.2em; }
-.fb.ok { color: #15803d; }
+.fb.ok { color: var(--ok); }
 .fb.bad { color: var(--error); }
-.sol { background: var(--brand-light); border-radius: 12px; padding: 10px 14px; margin-top: 8px; }
+.sol { background: var(--navy-light); border: 1px solid var(--navy-line); border-radius: 12px; padding: 10px 14px; margin-top: 8px; }
 .stord { margin: 6px 0; padding-left: 22px; }
 .stord li { margin: 4px 0; }
 
@@ -69,10 +72,10 @@ input.bad { border-color: var(--error) !important; background: #fef2f2; }
 }
 .opt:hover:not(:disabled) { border-color: var(--brand); }
 .opt b { color: var(--muted); }
-.opt.right { border-color: #15803d; background: #dcfce7; }
+.opt.right { border-color: var(--ok); background: #dcfce7; }
 .opt.wrong { border-color: var(--error); background: #fee2e2; }
 .opt:disabled { cursor: default; }
-.explain { background: #f1f5f9; border-radius: 10px; padding: 10px 12px; margin-top: 8px; font-size: 0.95rem; }
+.explain { background: var(--navy-light); border-radius: 10px; padding: 10px 12px; margin-top: 8px; font-size: 0.95rem; }
 
 /* แถบเลื่อนจุดเดือด/จุดเยือกแข็ง */
 #colw input[type="range"] { width: 100%; }
