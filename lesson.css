@@ -82,4 +82,4 @@ input.bad { border-color: var(--error) !important; background: #fef2f2; }
 #colw svg { width: 100%; max-width: 460px; display: block; }
 
 /* คลิปสอน */
-.card.video video { width: 100%; max-height: 70vh; border-radius: 10px; background: #000; display: block; }
+.card.video video { width: 100%; aspect-ratio: 16 / 9; max-height: 70vh; border-radius: 10px; background: #000; display: block; }

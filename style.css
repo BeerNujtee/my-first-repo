@@ -220,7 +220,7 @@ footer b { color: var(--navy); font-weight: 600; }
     position: absolute; top: 14px; right: 12px; background: none; border: none; color: #fff; padding: 6px; cursor: pointer;
   }
   .side-close svg { width: 24px; height: 24px; }
-  .side .brand { padding-right: 40px; }
+  .side { padding-top: 56px; }
   body.menu-open .side { transform: none; }
   body.menu-open .scrim { display: block; position: fixed; inset: 0; background: rgba(11, 33, 63, .45); z-index: 25; }
   body.menu-open { overflow: hidden; }
@@ -245,3 +245,29 @@ footer b { color: var(--navy); font-weight: 600; }
 }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+/* ---------- เมนูย่อย (หัวข้อในแต่ละบทเรียน) ---------- */
+.side .group-row { display: flex; align-items: center; gap: 2px; }
+.side .group-row > a { flex: 1; min-width: 0; }
+.sub-toggle {
+  flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 10px;
+  background: none; border: none; color: rgba(255, 255, 255, .75); cursor: pointer;
+}
+.sub-toggle:hover { background: rgba(255, 255, 255, .1); color: #fff; }
+.sub-toggle svg { width: 18px; height: 18px; transition: transform .2s; }
+.sub-toggle[aria-expanded="true"] svg { transform: rotate(90deg); }
+.side ul.sub {
+  list-style: none; margin: 4px 0 8px 23px; padding: 0 0 0 10px;
+  border-left: 2px solid rgba(255, 255, 255, .16); display: flex; flex-direction: column; gap: 1px;
+}
+.side ul.sub[hidden] { display: none; }
+.side ul.sub a {
+  display: flex; gap: 8px; align-items: baseline; padding: 6px 10px; border-radius: 9px;
+  font-family: "Sarabun", sans-serif; font-size: .88rem; line-height: 1.4; color: rgba(255, 255, 255, .78);
+}
+.side ul.sub a .n {
+  flex: none; min-width: 1.6em; font-family: "Prompt", sans-serif; font-size: .78rem; color: var(--sky); text-align: right;
+}
+.side ul.sub a:hover { background: rgba(255, 255, 255, .08); color: #fff; }
+.side ul.sub a.here { background: rgba(127, 179, 255, .18); color: #fff; font-weight: 600; }
+.side ul.sub a.here .n { color: #fff; }

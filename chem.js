@@ -163,6 +163,13 @@
       ${t.video ? `<div class="card lesson video"><h3><span class="ic" aria-hidden="true">🎬</span>คลิปสอนเรื่องนี้</h3><video controls playsinline preload="metadata" src="${t.video}#t=1"></video></div>` : ''}
       ${t.body}<p class="totop"><a href="#top">↑ กลับไปสารบัญ</a></p></section>`).join('');
     bind(main);
+    // มาจากเมนูย่อยของหน้าอื่น (เช่น mole-lesson.html#u5): เลื่อนไปที่หัวข้อหลังสร้างหน้าเสร็จ
+    const el = location.hash && document.getElementById(location.hash.slice(1));
+    if (el) {
+      const go = () => el.scrollIntoView({ behavior: 'instant' });
+      go(); if (document.readyState !== 'complete') window.addEventListener('load', go, { once: true });
+      if (document.fonts) document.fonts.ready.then(go);
+    }
   }
 
   window.Chem = { NA, AMU, F, fmt, ut, fracHTML, chainHTML, ex, exR, practice, multi, mcq, card, render };
