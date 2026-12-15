@@ -4,18 +4,53 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ปริมาณสัมพันธ์ | ห้องเรียนเคมีออนไลน์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap">
+  <meta name="theme-color" content="#13315c">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="lesson.css">
 </head>
 <body>
+  <div class="topbar">
+    <button type="button" class="menu-btn" aria-controls="side" aria-expanded="false"><svg aria-hidden="true"><use href="icons.svg#i-menu"/></svg>เมนู</button>
+    <span class="brand-name">ห้องเรียนเคมีออนไลน์</span>
+  </div>
+  <div class="scrim" data-close-menu></div>
+  <aside class="side" id="side" aria-label="เมนูหลัก">
+    <button type="button" class="side-close" data-close-menu aria-label="ปิดเมนู"><svg aria-hidden="true"><use href="icons.svg#i-close"/></svg></button>
+    <a class="brand" href="index.html">
+      <span class="logo"><svg aria-hidden="true"><use href="icons.svg#i-flask"/></svg></span>
+      <span class="brand-name">ห้องเรียนเคมีออนไลน์<small>Chemistry Online Classroom</small></span>
+    </a>
+    <div class="teacher">
+      <span class="avatar" aria-hidden="true">ว</span>
+      <span><small>ครูผู้สอน</small><b>ครูวิเชียร ปริญญ์ธารา</b></span>
+    </div>
+    <nav>
+      <a href="index.html"><svg aria-hidden="true"><use href="icons.svg#i-home"/></svg><span>หน้าแรก</span></a>
+      <div class="label">บทเรียน</div>
+      <a href="mole-lesson.html"><svg aria-hidden="true"><use href="icons.svg#i-atom"/></svg><span>โมลและสูตรเคมี</span></a>
+      <a href="solution.html"><svg aria-hidden="true"><use href="icons.svg#i-solution"/></svg><span>สารละลาย</span></a>
+      <a href="stoichiometry.html" aria-current="page"><svg aria-hidden="true"><use href="icons.svg#i-reaction"/></svg><span>ปริมาณสัมพันธ์</span></a>
+      <div class="label">สื่อโต้ตอบ</div>
+      <a href="mole.html"><svg aria-hidden="true"><use href="icons.svg#i-calc"/></svg><span>เครื่องคำนวณโมล</span></a>
+      <a href="solution.html#u9"><svg aria-hidden="true"><use href="icons.svg#i-flask"/></svg><span>ทดลองเสมือน</span></a>
+    </nav>
+    <div class="side-foot">© ครูวิเชียร ปริญญ์ธารา</div>
+  </aside>
+  <div class="content">
   <header class="site" id="top">
     <div class="wrap">
-      <h1>⚗️ ปริมาณสัมพันธ์</h1>
-      <p>สมการเคมี อัตราส่วนโมล สารกำหนดปริมาณ และผลได้ร้อยละ ด้วยวิธีแฟกเตอร์เปลี่ยนหน่วย</p>
-      <nav>
-        <a href="index.html">← กลับหน้าแรก</a>
-        <a href="mole.html">🧮 เครื่องคำนวณโมล</a>
-      </nav>
+      <div class="hero-ic"><svg aria-hidden="true"><use href="icons.svg#i-reaction"/></svg></div>
+      <div>
+        <h1>ปริมาณสัมพันธ์</h1>
+        <p>สมการเคมี อัตราส่วนโมล สารกำหนดปริมาณ และผลได้ร้อยละ ด้วยวิธีแฟกเตอร์เปลี่ยนหน่วย</p>
+        <nav>
+          <a href="index.html">← กลับหน้าแรก</a>
+          <a href="mole.html">เครื่องคำนวณโมล</a>
+        </nav>
+      </div>
     </div>
   </header>
 
@@ -29,8 +64,10 @@
     <noscript><p class="error">หน้านี้ต้องเปิด JavaScript จึงจะแสดงบทเรียนได้</p></noscript>
   </main>
 
-  <footer>ห้องเรียนเคมีออนไลน์ · ทำด้วย GitHub Pages</footer>
+  <footer>ห้องเรียนเคมีออนไลน์ · โดย <b>ครูวิเชียร ปริญญ์ธารา</b></footer>
+  </div>
   <script src="chem.js"></script>
   <script src="stoich-lessons.js"></script>
+  <script src="layout.js"></script>
 </body>
 </html>

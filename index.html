@@ -4,37 +4,95 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>วิชาเคมี | ห้องเรียนออนไลน์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap">
+  <meta name="theme-color" content="#13315c">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="topbar">
+    <button type="button" class="menu-btn" aria-controls="side" aria-expanded="false"><svg aria-hidden="true"><use href="icons.svg#i-menu"/></svg>เมนู</button>
+    <span class="brand-name">ห้องเรียนเคมีออนไลน์</span>
+  </div>
+  <div class="scrim" data-close-menu></div>
+  <aside class="side" id="side" aria-label="เมนูหลัก">
+    <button type="button" class="side-close" data-close-menu aria-label="ปิดเมนู"><svg aria-hidden="true"><use href="icons.svg#i-close"/></svg></button>
+    <a class="brand" href="index.html">
+      <span class="logo"><svg aria-hidden="true"><use href="icons.svg#i-flask"/></svg></span>
+      <span class="brand-name">ห้องเรียนเคมีออนไลน์<small>Chemistry Online Classroom</small></span>
+    </a>
+    <div class="teacher">
+      <span class="avatar" aria-hidden="true">ว</span>
+      <span><small>ครูผู้สอน</small><b>ครูวิเชียร ปริญญ์ธารา</b></span>
+    </div>
+    <nav>
+      <a href="index.html" aria-current="page"><svg aria-hidden="true"><use href="icons.svg#i-home"/></svg><span>หน้าแรก</span></a>
+      <div class="label">บทเรียน</div>
+      <a href="mole-lesson.html"><svg aria-hidden="true"><use href="icons.svg#i-atom"/></svg><span>โมลและสูตรเคมี</span></a>
+      <a href="solution.html"><svg aria-hidden="true"><use href="icons.svg#i-solution"/></svg><span>สารละลาย</span></a>
+      <a href="stoichiometry.html"><svg aria-hidden="true"><use href="icons.svg#i-reaction"/></svg><span>ปริมาณสัมพันธ์</span></a>
+      <div class="label">สื่อโต้ตอบ</div>
+      <a href="mole.html"><svg aria-hidden="true"><use href="icons.svg#i-calc"/></svg><span>เครื่องคำนวณโมล</span></a>
+      <a href="solution.html#u9"><svg aria-hidden="true"><use href="icons.svg#i-flask"/></svg><span>ทดลองเสมือน</span></a>
+    </nav>
+    <div class="side-foot">© ครูวิเชียร ปริญญ์ธารา</div>
+  </aside>
+  <div class="content">
   <header class="site">
     <div class="wrap">
-      <h1>⚗️ ห้องเรียนเคมีออนไลน์</h1>
-      <p>รวมใบความรู้ ใบงาน และสื่อโต้ตอบ สำหรับนักเรียน เปิดได้ทั้งมือถือและคอมพิวเตอร์</p>
-      <nav>
-        <a href="index.html">หน้าแรก</a>
-        <a href="#knowledge">ใบความรู้</a>
-        <a href="#worksheets">ใบงาน</a>
-        <a href="#interactive">สื่อโต้ตอบ</a>
-      </nav>
+      <div class="hero-ic"><svg aria-hidden="true"><use href="icons.svg#i-flask"/></svg></div>
+      <div>
+        <h1>ห้องเรียนเคมีออนไลน์</h1>
+        <p>สื่อการเรียนวิชาเคมีโดย <span class="nw">ครูวิเชียร ปริญญ์ธารา</span> · เรียนได้ทุกที่ ทั้งมือถือและคอมพิวเตอร์</p>
+        <nav>
+          <a href="#lessons">บทเรียน</a>
+          <a href="#knowledge">ใบความรู้</a>
+          <a href="#worksheets">ใบงาน</a>
+          <a href="#interactive">สื่อโต้ตอบ</a>
+        </nav>
+      </div>
     </div>
   </header>
 
   <main>
-    <section class="card" style="margin-bottom:16px">
-      <h2>ยินดีต้อนรับ 👋</h2>
-      <p>เว็บนี้เป็นที่รวมสื่อการเรียนวิชาเคมี นักเรียนเลือกหัวข้อด้านล่างได้เลย ครูจะทยอยเพิ่มเนื้อหาใหม่เรื่อย ๆ</p>
-      <div class="row" style="align-items:center">
-        <a class="btn" href="mole-lesson.html">⚛️ บทเรียน โมลและสูตรเคมี</a>
-        <a class="btn" href="solution.html">💧 บทเรียน สารละลาย</a>
-        <a class="btn" href="stoichiometry.html">⚗️ บทเรียน ปริมาณสัมพันธ์</a>
-      </div>
-      <p class="hint" style="margin-bottom:0">ทุกบทเรียนมีตัวอย่างและแบบฝึกที่พิมพ์คำตอบแล้วตรวจได้ทันที · <a href="mole.html">🧮 ลองใช้เครื่องคำนวณโมล</a></p>
+    <section class="card" style="margin-bottom:24px">
+      <h2>ยินดีต้อนรับนักเรียนทุกคน</h2>
+      <p style="margin-bottom:0">เว็บนี้รวมบทเรียน ตัวอย่าง และแบบฝึกวิชาเคมี ทุกบทเรียนพิมพ์คำตอบแล้วตรวจได้ทันที ถ้าติดตรงไหนกด “ดูวิธีทำ” ได้เลย ครูจะทยอยเพิ่มเนื้อหาใหม่เรื่อย ๆ</p>
     </section>
 
+    <h2 class="section-title" id="lessons">เลือกเรื่องที่จะเรียน</h2>
+    <div class="topics">
+      <a class="topic-card" href="mole-lesson.html">
+        <span class="big-ic"><svg aria-hidden="true"><use href="icons.svg#i-atom"/></svg></span>
+        <h3>โมลและสูตรเคมี</h3>
+        <p>มวลอะตอม โมล จำนวนอนุภาค ปริมาตรแก๊ส และการหาสูตรเคมี พร้อมคลิปสอน</p>
+        <span class="go">เริ่มเรียน →</span>
+      </a>
+      <a class="topic-card" href="solution.html">
+        <span class="big-ic"><svg aria-hidden="true"><use href="icons.svg#i-solution"/></svg></span>
+        <h3>สารละลาย</h3>
+        <p>ความเข้มข้น การเตรียมสารละลาย และสมบัติคอลลิเกทีฟ</p>
+        <span class="go">เริ่มเรียน →</span>
+      </a>
+      <a class="topic-card" href="stoichiometry.html">
+        <span class="big-ic"><svg aria-hidden="true"><use href="icons.svg#i-reaction"/></svg></span>
+        <h3>ปริมาณสัมพันธ์</h3>
+        <p>การเกิดปฏิกิริยาเคมี สมการเคมี อัตราส่วนโมล สารกำหนดปริมาณ และผลได้ร้อยละ</p>
+        <span class="go">เริ่มเรียน →</span>
+      </a>
+      <a class="topic-card" href="solution.html#u9">
+        <span class="big-ic"><svg aria-hidden="true"><use href="icons.svg#i-flask"/></svg></span>
+        <h3>การทดลองเสมือน</h3>
+        <p>เลื่อนแถบความเข้มข้น แล้วดูจุดเดือดและจุดเยือกแข็งของสารละลายเปลี่ยนไป</p>
+        <span class="go">ลองทดลอง →</span>
+      </a>
+    </div>
+
+    <h2 class="section-title">สื่อทั้งหมด</h2>
     <div class="grid">
       <section class="card" id="knowledge">
-        <div class="icon">📘</div>
+        <div class="icon"><svg aria-hidden="true"><use href="icons.svg#i-book"/></svg></div>
         <h3>ใบความรู้</h3>
         <ul>
           <li><a href="mole-lesson.html">เรื่อง โมลและสูตรเคมี</a></li>
@@ -46,7 +104,7 @@
       </section>
 
       <section class="card" id="worksheets">
-        <div class="icon">📝</div>
+        <div class="icon"><svg aria-hidden="true"><use href="icons.svg#i-pencil"/></svg></div>
         <h3>ใบงาน</h3>
         <ul>
           <li class="soon">ใบงานที่ 1 การคำนวณโมล (เร็ว ๆ นี้)</li>
@@ -55,7 +113,7 @@
       </section>
 
       <section class="card" id="interactive">
-        <div class="icon">🧪</div>
+        <div class="icon"><svg aria-hidden="true"><use href="icons.svg#i-play"/></svg></div>
         <h3>สื่อโต้ตอบ</h3>
         <ul>
           <li><a href="mole.html">เครื่องคำนวณโมล มวล และจำนวนอนุภาค</a></li>
@@ -67,6 +125,8 @@
     </div>
   </main>
 
-  <footer>ห้องเรียนเคมีออนไลน์ · ทำด้วย GitHub Pages</footer>
+  <footer>ห้องเรียนเคมีออนไลน์ · โดย <b>ครูวิเชียร ปริญญ์ธารา</b></footer>
+  </div>
+  <script src="layout.js"></script>
 </body>
 </html>
