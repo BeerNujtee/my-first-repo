@@ -77,3 +77,6 @@ input.bad { border-color: var(--error) !important; background: #fef2f2; }
 /* แถบเลื่อนจุดเดือด/จุดเยือกแข็ง */
 #colw input[type="range"] { width: 100%; }
 #colw svg { width: 100%; max-width: 460px; display: block; }
+
+/* คลิปสอน */
+.card.video video { width: 100%; max-height: 70vh; border-radius: 10px; background: #000; display: block; }

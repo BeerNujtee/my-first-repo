@@ -22,7 +22,8 @@
   ];
 
   const T = [];
-  const add = (id, title, body) => T.push({ id, title, body });
+  const VID = { u1: 1, u2: 2, u3: 3, u4: 4, u5: 5, u6: 6, u7: 7, u9: 9, u10: 10 };
+  const add = (id, title, body) => T.push({ id, title, body, video: VID[id] ? `videos/mole-${String(VID[id]).padStart(2, '0')}.mp4` : '' });
 
   add('u1', 'มวลอะตอมและมวลแท้จริง (มวลของ 1 อะตอม)',
     card('atom', 'มวลอะตอม', `<p>มวลอะตอมได้จากการเปรียบเทียบมวลของธาตุ 1 อะตอม กับ 1.66×10⁻²⁴ กรัม ว่ามีกี่เท่า จำนวนเท่าคือมวลอะตอม มีหน่วยเป็น amu ใช้แฟกเตอร์</p>
