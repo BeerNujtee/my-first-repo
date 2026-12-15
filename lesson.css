@@ -1,0 +1,79 @@
+/* ส่วนเสริมสำหรับหน้าบทเรียน ใช้คู่กับ style.css */
+.toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.toc a {
+  text-decoration: none; background: var(--brand-light); color: #134e4a;
+  padding: 6px 12px; border-radius: 999px; font-size: 0.95rem;
+}
+.toc a:hover { background: #99f6e4; }
+
+.topic { margin: 28px 0 8px; scroll-margin-top: 12px; }
+.topic-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.topic-head h2 { margin: 0; font-size: 1.35rem; }
+.topic-head .num {
+  flex: none; width: 38px; height: 38px; border-radius: 50%; background: var(--brand); color: #fff;
+  display: grid; place-items: center; font-weight: 700;
+}
+.totop { text-align: right; font-size: 0.9rem; margin: 6px 0 0; }
+
+.card.lesson { margin-bottom: 14px; }
+.card.lesson h3 { display: flex; gap: 10px; align-items: center; font-size: 1.15rem; }
+.card.lesson h3 .ic { font-size: 1.4rem; }
+.card.lesson p { margin: 8px 0; }
+.note { color: var(--muted); font-size: 0.92rem; }
+
+.formula {
+  background: #f1f5f9; border: 1px solid var(--border); border-radius: 10px;
+  padding: 10px 12px; margin: 8px 0; overflow-x: auto; font-size: 0.98rem;
+}
+.scroll { overflow-x: auto; }
+table.ef { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 0.95rem; }
+table.ef th, table.ef td { border-bottom: 1px solid var(--border); padding: 7px 6px; text-align: center; }
+table.ef th { color: var(--muted); font-weight: 600; }
+table.ef td:first-child, table.ef th:first-child { text-align: left; }
+table.ef input { width: 110px; padding: 6px 8px; font-size: 1rem; text-align: center; }
+
+/* โซ่แฟกเตอร์ */
+.chain { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; font-size: 1rem; padding: 4px 0; }
+.frac { display: inline-flex; flex-direction: column; align-items: center; line-height: 1.35; }
+.frac > span { padding: 0 6px; white-space: nowrap; }
+.frac > span:first-child { border-bottom: 1.5px solid currentColor; padding-bottom: 2px; }
+.frac > span:last-child { padding-top: 2px; }
+.op { color: var(--muted); }
+.u { white-space: nowrap; }
+.x { text-decoration: line-through; text-decoration-color: var(--error); text-decoration-thickness: 2px; opacity: 0.65; }
+.ans { font-weight: 700; color: var(--brand); }
+
+/* ตัวอย่างและแบบฝึก */
+.ex { border-top: 1px dashed #cbd5e1; padding-top: 12px; margin-top: 12px; }
+.eyebrow { font-size: 0.8rem; letter-spacing: 0.04em; color: var(--accent); font-weight: 700; }
+.ex .q { font-weight: 600; margin: 2px 0 8px; }
+.tryrow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tryrow input { flex: 1 1 170px; max-width: 240px; padding: 8px 10px; font-size: 1rem; font-family: inherit; border: 1px solid #cbd5e1; border-radius: 10px; }
+.tryrow .unit { color: var(--muted); }
+.btn.small { padding: 8px 14px; font-size: 0.95rem; }
+input.ok { border-color: #15803d !important; background: #f0fdf4; }
+input.bad { border-color: var(--error) !important; background: #fef2f2; }
+.fb { margin-top: 6px; font-weight: 600; min-height: 1.2em; }
+.fb.ok { color: #15803d; }
+.fb.bad { color: var(--error); }
+.sol { background: var(--brand-light); border-radius: 12px; padding: 10px 14px; margin-top: 8px; }
+.stord { margin: 6px 0; padding-left: 22px; }
+.stord li { margin: 4px 0; }
+
+/* ปรนัย */
+.mcqs { display: flex; flex-direction: column; gap: 16px; margin-top: 8px; }
+.opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; margin-top: 6px; }
+.opt {
+  border: 1px solid var(--border); background: #f8fafc; border-radius: 10px; padding: 10px 12px;
+  text-align: left; cursor: pointer; font-family: inherit; font-size: 1rem; display: flex; gap: 8px; color: var(--ink);
+}
+.opt:hover:not(:disabled) { border-color: var(--brand); }
+.opt b { color: var(--muted); }
+.opt.right { border-color: #15803d; background: #dcfce7; }
+.opt.wrong { border-color: var(--error); background: #fee2e2; }
+.opt:disabled { cursor: default; }
+.explain { background: #f1f5f9; border-radius: 10px; padding: 10px 12px; margin-top: 8px; font-size: 0.95rem; }
+
+/* แถบเลื่อนจุดเดือด/จุดเยือกแข็ง */
+#colw input[type="range"] { width: 100%; }
+#colw svg { width: 100%; max-width: 460px; display: block; }
