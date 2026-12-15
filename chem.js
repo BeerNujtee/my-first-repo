@@ -160,6 +160,7 @@
     const toc = document.getElementById('toc'), main = document.getElementById('topics');
     toc.innerHTML = topics.map((t, i) => `<a href="#${t.id}">${i + 1}. ${t.title}</a>`).join('');
     main.innerHTML = topics.map((t, i) => `<section class="topic" id="${t.id}"><div class="topic-head"><span class="num">${i + 1}</span><h2>${t.title}</h2></div>
+      ${t.video ? `<div class="card lesson video"><h3><span class="ic" aria-hidden="true">🎬</span>คลิปสอนเรื่องนี้</h3><video controls playsinline preload="metadata" src="${t.video}#t=1"></video></div>` : ''}
       ${t.body}<p class="totop"><a href="#top">↑ กลับไปสารบัญ</a></p></section>`).join('');
     bind(main);
   }
