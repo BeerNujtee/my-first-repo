@@ -23,15 +23,9 @@
     list.hidden = !open;
   }));
 
-  // ไฮไลต์หัวข้อย่อยตามส่วนที่นักเรียนกำลังอ่าน
+  // ไฮไลต์หัวข้อย่อยของเรื่องที่เปิดอยู่
   const subLinks = [...side.querySelectorAll('ul.sub a[href^="#"]')];
-  if (!subLinks.length || !('IntersectionObserver' in window)) return;
-  function mark(id) { subLinks.forEach(a => a.classList.toggle('here', a.getAttribute('href') === '#' + id)); }
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) mark(e.target.id); });
-  }, { rootMargin: '-20% 0px -70% 0px' });
-  function watch() { document.querySelectorAll('section.topic[id]').forEach(s => io.observe(s)); }
-  if (document.querySelector('section.topic')) watch();
-  else new MutationObserver((m, mo) => { if (document.querySelector('section.topic')) { mo.disconnect(); watch(); } })
-    .observe(document.getElementById('topics') || body, { childList: true, subtree: true });
+  function mark(id) { subLinks.forEach(a => a.classList.toggle('here', !!id && a.getAttribute('href') === '#' + id)); }
+  document.addEventListener('topicchange', e => mark(e.detail.id));
+  mark(location.hash.slice(1));
 })();
