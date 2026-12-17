@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>โมเลกุล 3 มิติ | ห้องเรียนเคมีออนไลน์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600&family=Sarabun:wght@400;600;700&display=swap">
+  <meta name="theme-color" content="#13315c">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+  <div class="topbar">
+    <button type="button" class="menu-btn" aria-controls="side" aria-expanded="false"><svg aria-hidden="true"><use href="icons.svg#i-menu"/></svg>เมนู</button>
+    <span class="brand-name">ห้องเรียนเคมีออนไลน์</span>
+  </div>
+  <div class="scrim" data-close-menu></div>
+  <aside class="side" id="side" aria-label="เมนูหลัก">
+    <button type="button" class="side-close" data-close-menu aria-label="ปิดเมนู"><svg aria-hidden="true"><use href="icons.svg#i-close"/></svg></button>
+    <a class="brand" href="index.html">
+      <span class="logo"><svg aria-hidden="true"><use href="icons.svg#i-flask"/></svg></span>
+      <span class="brand-name">ห้องเรียนเคมีออนไลน์<small>Chemistry Online Classroom</small></span>
+    </a>
+    <div class="teacher">
+      <span class="avatar" aria-hidden="true">ว</span>
+      <span><small>ครูผู้สอน</small><b>ครูวิเชียร ปริญญ์ธารา</b></span>
+    </div>
+    <nav>
+      <a href="index.html"><svg aria-hidden="true"><use href="icons.svg#i-home"/></svg><span>หน้าแรก</span></a>
+      <div class="label">บทเรียน</div>
+      <div class="group">
+        <div class="group-row">
+          <a href="mole-lesson.html"><svg aria-hidden="true"><use href="icons.svg#i-atom"/></svg><span>โมลและสูตรเคมี</span></a>
+          <button type="button" class="sub-toggle" aria-expanded="false" aria-controls="sub-mole" aria-label="หัวข้อย่อย โมลและสูตรเคมี"><svg aria-hidden="true"><use href="icons.svg#i-chevron"/></svg></button>
+        </div>
+        <ul class="sub" id="sub-mole" hidden>
+          <li><a href="mole-lesson.html#u1"><span class="n">1</span><span>มวลอะตอมและมวลแท้จริง (มวลของ 1 อะตอม)</span></a></li>
+          <li><a href="mole-lesson.html#u2"><span class="n">2</span><span>มวลอะตอมเฉลี่ยและมวลโมเลกุล</span></a></li>
+          <li><a href="mole-lesson.html#u3"><span class="n">3</span><span>โมลกับจำนวนอนุภาค</span></a></li>
+          <li><a href="mole-lesson.html#u4"><span class="n">4</span><span>อะตอมและไอออนในสูตรเคมี</span></a></li>
+          <li><a href="mole-lesson.html#u5"><span class="n">5</span><span>โมลกับมวลของสาร</span></a></li>
+          <li><a href="mole-lesson.html#u6"><span class="n">6</span><span>มวลกับจำนวนอนุภาค</span></a></li>
+          <li><a href="mole-lesson.html#u7"><span class="n">7</span><span>โมลกับปริมาตรแก๊สที่ STP</span></a></li>
+          <li><a href="mole-lesson.html#u8"><span class="n">8</span><span>โจทย์ประยุกต์เรื่องโมล</span></a></li>
+          <li><a href="mole-lesson.html#u9"><span class="n">9</span><span>กฎทรงมวลและกฎสัดส่วนคงที่</span></a></li>
+          <li><a href="mole-lesson.html#u10"><span class="n">10</span><span>สูตรอย่างง่ายและสูตรโมเลกุล</span></a></li>
+        </ul>
+      </div>
+      <div class="group">
+        <div class="group-row">
+          <a href="solution.html"><svg aria-hidden="true"><use href="icons.svg#i-solution"/></svg><span>สารละลาย</span></a>
+          <button type="button" class="sub-toggle" aria-expanded="false" aria-controls="sub-sol" aria-label="หัวข้อย่อย สารละลาย"><svg aria-hidden="true"><use href="icons.svg#i-chevron"/></svg></button>
+        </div>
+        <ul class="sub" id="sub-sol" hidden>
+          <li><a href="solution.html#u1"><span class="n">1</span><span>สารละลาย ตัวละลาย และตัวทำละลาย</span></a></li>
+          <li><a href="solution.html#u2"><span class="n">2</span><span>ร้อยละโดยมวล โดยปริมาตร และมวลต่อปริมาตร</span></a></li>
+          <li><a href="solution.html#u3"><span class="n">3</span><span>ส่วนในล้านส่วน (ppm) และส่วนในพันล้านส่วน (ppb)</span></a></li>
+          <li><a href="solution.html#u4"><span class="n">4</span><span>โมลาริตี (mol/dm³)</span></a></li>
+          <li><a href="solution.html#u5"><span class="n">5</span><span>โมแลลิตี (mol/kg) และเศษส่วนโมล</span></a></li>
+          <li><a href="solution.html#u6"><span class="n">6</span><span>การเปลี่ยนหน่วยความเข้มข้น</span></a></li>
+          <li><a href="solution.html#u7"><span class="n">7</span><span>การเตรียมสารละลายจากสารบริสุทธิ์</span></a></li>
+          <li><a href="solution.html#u8"><span class="n">8</span><span>การเตรียมสารละลายโดยการเจือจาง</span></a></li>
+          <li><a href="solution.html#u9"><span class="n">9</span><span>จุดเดือดและจุดเยือกแข็งของสารละลาย</span></a></li>
+          <li><a href="solution.html#u10"><span class="n">10</span><span>การคำนวณจุดเดือดและจุดเยือกแข็งของสารละลาย</span></a></li>
+        </ul>
+      </div>
+      <div class="group">
+        <div class="group-row">
+          <a href="stoichiometry.html"><svg aria-hidden="true"><use href="icons.svg#i-reaction"/></svg><span>ปริมาณสัมพันธ์</span></a>
+          <button type="button" class="sub-toggle" aria-expanded="false" aria-controls="sub-stoich" aria-label="หัวข้อย่อย ปริมาณสัมพันธ์"><svg aria-hidden="true"><use href="icons.svg#i-chevron"/></svg></button>
+        </div>
+        <ul class="sub" id="sub-stoich" hidden>
+          <li><a href="stoichiometry.html#u1"><span class="n">1</span><span>ปฏิกิริยาเคมีและการดุลสมการ</span></a></li>
+          <li><a href="stoichiometry.html#u2"><span class="n">2</span><span>อัตราส่วนโมลจากสมการเคมี</span></a></li>
+          <li><a href="stoichiometry.html#u3"><span class="n">3</span><span>ปริมาณสัมพันธ์กับมวล</span></a></li>
+          <li><a href="stoichiometry.html#u4"><span class="n">4</span><span>ปริมาณสัมพันธ์กับความเข้มข้นของสารละลาย</span></a></li>
+          <li><a href="stoichiometry.html#u5"><span class="n">5</span><span>ปริมาตรแก๊ส</span></a></li>
+          <li><a href="stoichiometry.html#u6"><span class="n">6</span><span>โจทย์ประยุกต์ปริมาณสัมพันธ์</span></a></li>
+          <li><a href="stoichiometry.html#u7"><span class="n">7</span><span>ปฏิกิริยาเคมีหลายขั้นตอน</span></a></li>
+          <li><a href="stoichiometry.html#u8"><span class="n">8</span><span>สารกำหนดปริมาณ</span></a></li>
+          <li><a href="stoichiometry.html#u9"><span class="n">9</span><span>ผลได้ร้อยละ</span></a></li>
+        </ul>
+      </div>
+      <div class="label">สื่อโต้ตอบ</div>
+      <a href="mole.html"><svg aria-hidden="true"><use href="icons.svg#i-calc"/></svg><span>เครื่องคำนวณโมล</span></a>
+      <a href="solution.html#u9"><svg aria-hidden="true"><use href="icons.svg#i-flask"/></svg><span>ทดลองเสมือน</span></a>
+      <a href="molecules.html" aria-current="page"><svg aria-hidden="true"><use href="icons.svg#i-molecule"/></svg><span>โมเลกุล 3 มิติ</span></a>
+    </nav>
+    <div class="side-foot">© ครูวิเชียร ปริญญ์ธารา</div>
+  </aside>
+  <div class="content">
+  <header class="site" id="top">
+    <div class="wrap">
+      <div class="hero-ic"><svg aria-hidden="true"><use href="icons.svg#i-molecule"/></svg></div>
+      <div>
+        <h1>โมเลกุล 3 มิติ</h1>
+        <p>ลากที่รูปเพื่อหมุนดูโมเลกุลได้ทุกมุม ดูรูปร่าง มุมพันธะ จำนวนอะตอม และมวลโมเลกุล</p>
+        <nav>
+          <a href="index.html">← กลับหน้าแรก</a>
+          <a href="mole-lesson.html#u2">เรื่องมวลโมเลกุล</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>วิธีใช้</h2>
+      <p class="hint" style="margin-bottom:0">ใช้นิ้วหรือเมาส์ลากที่รูปเพื่อหมุน ปล่อยมือแล้วโมเลกุลจะหมุนต่อเอง กด “หมุนเอง” เพื่อหยุดหรือให้หมุนต่อ กด “ชื่อธาตุ” เพื่อซ่อนหรือแสดงสัญลักษณ์บนลูกบอล · ลูกบอลคืออะตอม แท่งคือพันธะ (2 แท่ง = พันธะคู่ 3 แท่ง = พันธะสาม) สีของลูกบอลบอกชนิดธาตุ</p>
+    </section>
+    <div class="mol-grid">
+      <section class="card lesson"><h3><span class="ic" aria-hidden="true">💧</span>โมเลกุลเล็ก ๆ ใกล้ตัว</h3><div class="mol3d" data-mols="H2O,CO2,O2,N2,H2"></div></section>
+      <section class="card lesson"><h3><span class="ic" aria-hidden="true">📐</span>รูปร่างโมเลกุล</h3><div class="mol3d" data-mols="CH4,NH3,H2O,CO2"></div></section>
+      <section class="card lesson"><h3><span class="ic" aria-hidden="true">🧪</span>สารอินทรีย์</h3><div class="mol3d" data-mols="C2H5OH,CH3COOH,C2H4,C6H6"></div></section>
+      <section class="card lesson"><h3><span class="ic" aria-hidden="true">🧂</span>สารไอออนิก</h3><div class="mol3d" data-mols="NaCl"></div></section>
+    </div>
+    <noscript><p class="error">หน้านี้ต้องเปิด JavaScript จึงจะแสดงโมเลกุลได้</p></noscript>
+  </main>
+
+  <footer>ห้องเรียนเคมีออนไลน์ · โดย <b>ครูวิเชียร ปริญญ์ธารา</b></footer>
+  </div>
+  <script src="mol3d.js"></script>
+  <script src="layout.js"></script>
+</body>
+</html>
