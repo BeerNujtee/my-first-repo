@@ -84,5 +84,9 @@ ${ex('2C + O₂ → 2CO …(1) · Fe₂O₃ + 3CO → 2Fe + 3CO₂ …(2) ต้
 <div class="formula">3.4 ผลได้ร้อยละ = (5.30 g ÷ 7.92 g) × 100 = 66.9</div>
 <ol class="stord" start="4"><li><b>ขั้นที่ 4</b> 4.1 คำตอบเป็นร้อยละ ตรงกับที่โจทย์ถาม · 4.2 ผลได้จริง (5.30 g) น้อยกว่าผลได้ตามทฤษฎี (7.92 g) และคำตอบไม่เกิน 100</li></ol></div>`));
 
+  /* ใบงานจากเอกสารประกอบการเรียน (stoich-exercises.js) ต่อท้ายแต่ละเรื่อง */
+  const WS = window.STOICH_WS ? window.STOICH_WS() : {};
+  T.forEach(t => { if (WS[t.id]) t.body += WS[t.id]; });
+
   render(T);
 })();
