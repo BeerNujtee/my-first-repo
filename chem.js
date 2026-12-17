@@ -108,7 +108,7 @@
   function parseNum(s) {
     let t = String(s || '').trim().replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g, c => SUPR[c]).replace(/[−–]/g, '-').replace(/,/g, '').replace(/\s+/g, '');
     t = t.replace(/(?:[x×*])10\^?([+-]?\d+)/i, 'e$1');
-    if (/^10\^?(-?\d+)$/.test(t)) t = '1e' + t.replace(/^10\^?/, '');
+    if (/^10\^-?\d+$/.test(t)) t = "1e" + t.slice(3);
     if (!/^-?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(t)) return NaN;
     return parseFloat(t);
   }
