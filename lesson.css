@@ -106,3 +106,11 @@ input.bad { border-color: var(--error) !important; background: #fef2f2; }
 
 /* คลิปสอน */
 .card.video video { width: 100%; aspect-ratio: 16 / 9; max-height: 70vh; border-radius: 10px; background: #000; display: block; }
+/* ใบงาน: ดุลสมการแบบเติมสัมประสิทธิ์ */
+.baleq { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 4px; font-size: 1.08rem; margin: 6px 0 10px; }
+.baleq .sp { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
+.baleq input { width: 2.6em; padding: 5px 4px; font-size: 1rem; text-align: center; font-family: inherit; border: 1px solid #cbd5e1; border-radius: 8px; }
+.baleq .op { color: var(--muted); padding: 0 2px; }
+.baleq .arr { display: inline-flex; flex-direction: column; align-items: center; line-height: 1; }
+.baleq .arr small { font-size: .72rem; }
+.ws-stem { background: #fff; border-left: 4px solid var(--navy-line); padding: 6px 10px; margin: 12px 0 0; }

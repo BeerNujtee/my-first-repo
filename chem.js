@@ -62,9 +62,9 @@
 
   /* ---------- กล่องลองทำ: กรอกคำตอบ → ตรวจ → ดูวิธีทำ ---------- */
   let uid = 0;
-  function tryBox(label, q, ans, unitText, solHTML, note) {
+  function tryBox(label, q, ans, unitText, solHTML, note, tol) {
     const id = 'try' + (++uid);
-    return `<div class="ex try" id="${id}" data-ans="${ans}"><div class="eyebrow">${label}</div><div class="q">${q}</div>
+    return `<div class="ex try" id="${id}" data-ans="${ans}"${tol ? ` data-tol="${tol}"` : ''}><div class="eyebrow">${label}</div><div class="q">${q}</div>
       <div class="tryrow"><input type="text" inputmode="decimal" autocomplete="off" placeholder="คำตอบ เช่น 3.01×10^23" aria-label="คำตอบ"><span class="unit">${unitText}</span>
       <button type="button" class="btn small" data-act="check">ตรวจคำตอบ</button><button type="button" class="btn small secondary" data-act="show">ดูวิธีทำ</button></div>
       <div class="fb" aria-live="polite"></div>
@@ -81,6 +81,36 @@
     return tryBox(o.label || 'ตัวอย่าง · ลองคิดก่อน แล้วกดดูวิธีทำ', q, A, o.au || `${ut(to)}/${ut(toD)}`, chainRatio(p), o.note);
   };
   const practice = (q, g, fs, to, note) => ex(q, g, fs, to, { label: 'แบบฝึก', note });
+
+  /* ---------- ใบงาน: โจทย์หลายขั้น เฉลยเป็นโซ่แฟกเตอร์หลายชุด ---------- */
+  /* chain([ปริมาณ, หน่วย, ข้อความแสดง], [[เศษ, หน่วย, ส่วน, หน่วย], …], หน่วยคำตอบ) → { a: คำตอบ, h: HTML } */
+  const chain = (g, fs, to) => {
+    const G = { v: g[0], u: g[1], d: g[2] }, FS = fs.map(a => F(...a)), A = walk(G.v, FS);
+    return { a: A, h: chainHTML(G, FS, to, A) };
+  };
+  /* กล่องกรอกคำตอบตัวเลข พร้อมเฉลยที่เขียนเอง (o.tol = ค่าคลาดเคลื่อนที่ยอมรับ) */
+  const tryX = (label, q, ans, unitText, solHTML, o = {}) => tryBox(label, q, ans, unitText, solHTML, o.note, o.tol);
+  /* โจทย์ที่ตอบเป็นข้อความ/สมการ: คิดเองก่อน แล้วกดดูเฉลย */
+  const reveal = (label, q, solHTML) => `<div class="ex"><div class="eyebrow">${label}</div><div class="q">${q}</div>
+      <div class="tryrow"><button type="button" class="btn small secondary" data-act="show">ดูเฉลย</button></div>
+      <div class="sol" hidden>${solHTML}</div></div>`;
+  /* ดุลสมการ: เติมเลขสัมประสิทธิ์หน้าสาร (ใส่ 1 ด้วย) แล้วตรวจ
+     sides = [[สารตั้งต้น…], [ผลิตภัณฑ์…]] · coefs = สัมประสิทธิ์ตามลำดับ · arrow = ข้อความบนลูกศร */
+  function bal(label, sides, coefs, o = {}) {
+    let k = 0;
+    const cell = sp => `<span class="sp"><input type="text" inputmode="numeric" autocomplete="off" data-ans="${coefs[k++]}" data-tol="0.001" aria-label="สัมประสิทธิ์หน้า ${esc(sp.replace(/<[^>]+>/g, ''))}">${sp}</span>`;
+    const lhs = sides[0].map(cell).join('<span class="op">+</span>');
+    const arrow = `<span class="op arr">${o.over ? `<small>${o.over}</small>` : ''}→</span>`;
+    const rhs = sides[1].map(cell).join('<span class="op">+</span>');
+    k = 0;
+    const plain = side => side.map(sp => { const c = coefs[k++]; return (c === 1 ? '' : c) + sp; }).join(' + ');
+    const ans = plain(sides[0]) + ` → ` + plain(sides[1]);
+    return `<div class="ex multi bal"><div class="eyebrow">${label}</div>${o.q ? `<div class="q">${o.q}</div>` : ''}
+      <div class="baleq">${lhs}${arrow}${rhs}</div>
+      <div class="tryrow"><button type="button" class="btn small" data-act="mcheck">ตรวจคำตอบ</button><button type="button" class="btn small secondary" data-act="show">ดูเฉลย</button></div>
+      <div class="fb" aria-live="polite"></div>
+      <div class="sol" hidden><div class="formula">${ans}</div>${o.note ? `<p class="note">${o.note}</p>` : ''}</div></div>`;
+  }
 
   /* แบบฝึกหลายช่อง (เช่น หาโมลก่อน แล้วหามวล) */
   function multi(q, cells, result, hint) {
@@ -118,12 +148,12 @@
     root.addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
       const box = b.closest('.ex'), act = b.dataset.act;
-      if (act === 'show' && box) { const s = box.querySelector('.sol'); s.hidden = !s.hidden; b.textContent = s.hidden ? (box.classList.contains('multi') ? 'ดูเฉลย' : 'ดูวิธีทำ') : 'ซ่อนวิธีทำ'; return; }
+      if (act === 'show' && box) { const s = box.querySelector('.sol'); s.hidden = !s.hidden; b.dataset.l = b.dataset.l || b.textContent; b.textContent = s.hidden ? b.dataset.l : 'ซ่อนเฉลย'; return; }
       if (act === 'check' && box) {
         const inp = box.querySelector('input'), fb = box.querySelector('.fb'), v = parseNum(inp.value), a = +box.dataset.ans;
         if (!inp.value.trim()) { fb.className = 'fb'; fb.textContent = 'พิมพ์คำตอบก่อน (ตัวเลข)'; return; }
         if (!isFinite(v)) { fb.className = 'fb bad'; fb.textContent = 'อ่านตัวเลขไม่ได้ ลองพิมพ์แบบ 3.01×10^23 หรือ 3.01e23'; return; }
-        const ok = close(v, a);
+        const ok = close(v, a, box.dataset.tol ? +box.dataset.tol : 0);
         fb.className = 'fb ' + (ok ? 'ok' : 'bad');
         fb.textContent = ok ? '✓ ถูกต้อง เก่งมาก!' : '✗ ยังไม่ถูก ลองตรวจว่าหน่วยตัดกันครบหรือไม่ แล้วลองใหม่ หรือกดดูวิธีทำ';
         inp.classList.toggle('ok', ok); inp.classList.toggle('bad', !ok);
@@ -184,5 +214,5 @@
     show();
   }
 
-  window.Chem = { NA, AMU, F, fmt, ut, fracHTML, chainHTML, ex, exR, practice, multi, mcq, card, render };
+  window.Chem = { NA, AMU, F, fmt, ut, fracHTML, chainHTML, ex, exR, practice, multi, mcq, card, render, chain, tryX, reveal, bal };
 })();
