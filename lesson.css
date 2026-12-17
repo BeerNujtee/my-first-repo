@@ -146,3 +146,17 @@ input.bad { border-color: var(--error) !important; background: #fef2f2; }
 .m3-row { font-size: .96rem; }
 .m3-row b { color: var(--navy); margin-right: 4px; }
 .mol-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 16px; }
+
+/* คลิปสอนสั้นแนวตั้ง */
+.short-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 16px; position: sticky; top: 0; z-index: 5; padding: 8px 0; background: var(--bg, #f4f7fb); }
+.short-tabs button { font: inherit; font-weight: 600; border: 2px solid #13315c; background: #fff; color: #13315c; border-radius: 999px; padding: 6px 16px; cursor: pointer; }
+.short-tabs button[aria-selected="true"] { background: #13315c; color: #fff; }
+.short-feed { display: grid; gap: 28px; justify-items: center; }
+.short { width: min(100%, 420px); scroll-margin-top: 70px; }
+.short-frame { aspect-ratio: 9 / 16; border-radius: 18px; overflow: hidden; background: #050d22; box-shadow: 0 10px 28px rgba(19, 49, 92, .3); }
+.short-frame video { width: 100%; height: 100%; display: block; object-fit: cover; background: #050d22; }
+.short-meta { display: flex; gap: 12px; align-items: flex-start; margin-top: 10px; }
+.short-meta .n { flex: none; width: 34px; height: 34px; border-radius: 50%; background: #13315c; color: #fff; display: grid; place-items: center; font-weight: 700; }
+.short-meta b { display: block; font-size: 1.05rem; }
+.short-meta a { font-size: .95rem; }
+.card.video.vertical video { aspect-ratio: 9 / 16; width: min(100%, 360px); max-height: 80vh; margin: 0 auto; }

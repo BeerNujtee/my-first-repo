@@ -191,7 +191,12 @@
     const tocCard = toc.closest('section'), n = topics.length, baseTitle = document.title;
     toc.innerHTML = topics.map((t, i) => `<a href="#${t.id}"><span class="n">${i + 1}</span><span>${t.title}</span></a>`).join('');
     const pageLink = (t, i, cls, label) => t ? `<a class="${cls}" href="#${t.id}"><small>${label}</small><span>${i + 1}. ${t.title}</span></a>` : '<span></span>';
+    // คลิปสอนสั้นแนวตั้ง (ถ้ามี) จาก shorts.js
+    const unitKey = { 'mole-lesson': 'mole', solution: 'solution', stoichiometry: 'stoich' }[location.pathname.split('/').pop().replace('.html', '')];
+    const short = t => window.SHORTS && unitKey ? window.SHORTS.find(unitKey, t.id) : null;
+    const shortCard = c => c ? `<div class="card lesson video vertical"><h3><span class="ic" aria-hidden="true">📱</span>คลิปสอนสั้น</h3><video controls playsinline preload="metadata" src="${c.src}#t=2"></video><p class="hint" style="margin:8px 0 0;text-align:center"><a href="shorts.html?unit=${c.unit}#${c.unit}-${c.id}">ดูคลิปสั้นเรื่องอื่น ๆ →</a></p></div>` : '';
     main.innerHTML = topics.map((t, i) => `<section class="topic" id="${t.id}" hidden><div class="topic-head"><span class="num">${i + 1}</span><div><div class="of">เรื่องที่ ${i + 1} จาก ${n}</div><h2>${t.title}</h2></div></div>
+      ${shortCard(short(t))}
       ${t.video ? `<div class="card lesson video"><h3><span class="ic" aria-hidden="true">🎬</span>คลิปสอนเรื่องนี้</h3><video controls playsinline preload="metadata" src="${t.video}#t=1"></video></div>` : ''}
       ${t.body}
       <nav class="pager" aria-label="เปลี่ยนเรื่อง">${pageLink(topics[i - 1], i - 1, 'prev', '← เรื่องก่อนหน้า')}<a class="totoc" href="#top">สารบัญ</a>${pageLink(topics[i + 1], i + 1, 'next', 'เรื่องถัดไป →')}</nav></section>`).join('');
