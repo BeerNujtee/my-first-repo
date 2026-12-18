@@ -85,6 +85,7 @@ svg.ico { width: 1.25em; height: 1.25em; flex: none; vertical-align: -0.2em; }
 .side nav a[aria-current="page"] { background: #fff; color: var(--navy); font-weight: 500; }
 .side nav a[aria-current="page"] svg { color: var(--navy-mid); }
 .side .side-foot { margin-top: auto; padding: 18px 10px 0; font-size: .8rem; opacity: .6; }
+.side .visits { padding: 6px 10px 0; font-size: .8rem; opacity: .75; }
 
 /* แถบบนสำหรับมือถือ (ซ่อนบนคอม) */
 .topbar { display: none; }
