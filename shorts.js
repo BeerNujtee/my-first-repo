@@ -15,10 +15,14 @@ window.SHORTS = (function () {
   // เรื่องที่มีคลิปแล้ว (เพิ่มเลขเรื่องที่นี่เมื่ออัปโหลดคลิปใหม่)
   const all = n => Array.from({ length: n }, (_, i) => i + 1);
   const READY = { mole: all(10), solution: all(10), stoich: all(9) };
+  // เรื่องที่แยกเป็นหลายคลิป (id ของคลิป + ชื่อคลิป)
+  const SPLIT = { mole: { 2: [['u2', 'มวลอะตอมเฉลี่ย'], ['u2b', 'มวลโมเลกุล']] } };
   const list = [];
   Object.keys(READY).forEach(unit => READY[unit].forEach(n => {
-    const u = U[unit];
-    list.push({ unit, unitName: u.name, n, id: 'u' + n, title: u.topics[n - 1], src: `videos/shorts/${unit}-u${n}.mp4`, lesson: `${u.page}#u${n}` });
+    const u = U[unit], parts = (SPLIT[unit] || {})[n] || [['u' + n, u.topics[n - 1]]];
+    parts.forEach(([id, title], k) => list.push({ unit, unitName: u.name, n: parts.length > 1 ? `${n}.${k + 1}` : n, id, topic: 'u' + n, title,
+      src: `videos/shorts/${unit}-${id}.mp4`, lesson: `${u.page}#u${n}` }));
   }));
-  return { units: U, list, find: (unit, id) => list.find(c => c.unit === unit && c.id === id) };
+  return { units: U, list, find: (unit, id) => list.find(c => c.unit === unit && c.id === id),
+    findAll: (unit, topic) => list.filter(c => c.unit === unit && c.topic === topic) };
 })();
