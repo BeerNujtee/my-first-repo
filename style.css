@@ -201,6 +201,7 @@ table.breakdown th, table.breakdown td { padding: 6px 8px; border-bottom: 1px so
 
 footer { text-align: center; color: var(--muted); font-size: .86rem; padding: 26px 20px 30px; border-top: 1px solid var(--border); background: #fff; }
 footer b { color: var(--navy); font-weight: 600; }
+footer a { color: var(--navy); font-weight: 600; white-space: nowrap; }
 
 /* ---------- มือถือและแท็บเล็ต: เมนูซ่อน กดปุ่มเพื่อเปิด ---------- */
 @media (max-width: 900px) {
